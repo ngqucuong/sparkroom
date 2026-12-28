@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:sparkroom}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:sparkroom}
+    password: ${DB_PASSWORD:sparkroom_dev_password}
+  h2:
+    console:
+      enabled: false
+  jpa:
+    show-sql: false

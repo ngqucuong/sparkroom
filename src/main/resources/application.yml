@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: SparkRoom
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    # Replace with a strong 256-bit secret via JWT_SECRET env var in production
+    secret: ${JWT_SECRET:sparkroom-dev-secret-key-change-me-at-least-32-bytes-long}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}

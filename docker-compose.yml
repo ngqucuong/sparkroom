@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sparkroom-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sparkroom
+      POSTGRES_USER: sparkroom
+      POSTGRES_PASSWORD: sparkroom_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - sparkroom_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sparkroom -d sparkroom"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sparkroom_pgdata:

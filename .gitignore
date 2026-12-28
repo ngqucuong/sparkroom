@@ -1,0 +1,18 @@
+# Build output
+target/
+
+# Local H2 database files
+data/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Environment & logs
+.env
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

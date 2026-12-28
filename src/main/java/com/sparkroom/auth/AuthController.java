@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -27,5 +28,10 @@ public class AuthController {
     public ApiResponse<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         AuthResponse response = authService.login(request);
         return ApiResponse.ok("Đăng nhập thành công", response);
+    }
+
+    @GetMapping("/me")
+    public ApiResponse<UserResponse> me(Authentication authentication) {
+        return ApiResponse.ok(authService.getCurrentUser(authentication.getName()));
     }
 }

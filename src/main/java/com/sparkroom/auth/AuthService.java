@@ -59,4 +59,11 @@ public class AuthService {
 
         return UserResponse.from(saved);
     }
+
+    @Transactional(readOnly = true)
+    public UserResponse getCurrentUser(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy người dùng"));
+        return UserResponse.from(user);
+    }
 }

@@ -13,10 +13,32 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+    }
+
+    @Transactional(readOnly = true)
+    public AuthResponse login(LoginRequest req) {
+
+        //Chuẩn hóa username
+        String normalizedUsername = req.username().trim().toLowerCase(Locale.ROOT);
+
+        //Tìm user trong DB -> không thấy thì báo lỗi 401
+        User user = userRepository.findByUsername(normalizedUsername)
+                .orElseThrow(() -> new AppException(HttpStatus.UNAUTHORIZED, "Sai tên đăng nhập hoặc mật khẩu"));
+
+        //So sánh mk gốc với mk băm -> sai thì báo 401
+        if (!passwordEncoder.matches(req.password(), user.getPasswordHash())) {
+            throw new AppException(HttpStatus.UNAUTHORIZED, "Sai tên đăng nhập hoặc mật khẩu");
+        }
+
+        //Tạo JWT token & trả về AuthResponse
+        String token = jwtService.generateToken(user);
+        return new AuthResponse(token,UserResponse.from(user));
     }
 
     @Transactional
